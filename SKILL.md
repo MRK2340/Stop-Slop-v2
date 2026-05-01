@@ -21,6 +21,17 @@ This skill uses the opposite mechanism: **positive routing constraints that make
 
 Complete the derivation fields in [references/derivation.md](references/derivation.md) silently before writing. Do not skip this step. Do not treat it as optional. The derivation commits the model to a specific basin before the first sentence is rendered. Without it, the model defaults to its highest-probability prose register, which is the slop basin.
 
+### Derivation Quality Gate
+
+Test each field against its minimum bar before proceeding. Thin derivations route poorly — applying routing constraints after generation cannot fix a model that started in the wrong basin.
+
+- **readerProfile**: Can you name one specific person — their role, what they already know, and what they need to do after reading? "A general audience" fails. "A Series B founder skimming the board deck at 6am" passes.
+- **registerTarget**: Can you name a specific publication, author, or communication context? "Professional" and "clear" fail. "Paul Graham's essays" and "internal Stripe postmortem" pass.
+- **sceneAnchor**: Can you place the reader in a specific moment — device, time, what they just finished? "Online" fails. "Laptop, 10pm, the quarterly planning doc still open in the next tab" passes.
+- **textureConstraint**: Can you name the domain and at least two specific objects from it that belong in this piece? "Business" fails. "Postgres, foreign key constraints, CI pipeline" passes.
+
+If any field fails its bar, re-derive before writing.
+
 ## Core Routing Constraints
 
 These six constraints are simultaneous. Every sentence of output must satisfy all six. They are phrased as positive requirements, not prohibitions.

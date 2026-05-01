@@ -31,6 +31,8 @@ Use: "Use the vocabulary a machinist would use at the bench, not the vocabulary 
 Instead of: "Don't sound like AI."
 Use: "Match the register of [specific target]. Every sentence must be plausible in that context."
 If you cannot state the redirection positively, the constraint is not ready. Leave this field empty and let the other four fields do the routing.
+
+The test for this field: does it point somewhere specific, or does it describe something to move away from? A field that names a pattern to suppress — even implicitly — loads failure patterns into context and functions like v1's prohibition list, priming the basin it intends to avoid. "Avoid sounding generic" is a prohibition. "Anchor every paragraph to a specific named entity, date, or cost" is a routing direction. If the field is pointing away from something rather than toward something, leave it empty.
 Derivation Example
 Task: Write a project update email about a delayed API migration.
 Field	Value
